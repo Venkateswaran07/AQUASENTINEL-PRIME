@@ -6,7 +6,7 @@ from gee_logic import initialize_gee, analyze_water
 import requests
 import os
 
-app = Flask(__name__, template_folder='.')
+app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='')
 CORS(app) # Enable CORS for all routes
 
 # --- GEE Authentication Helper for Render/Cloud ---

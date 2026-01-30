@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSentinel | Data Management</title>
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="bg-[#0b0f19] text-white overflow-y-auto">
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f19]/90 backdrop-blur border-b border-cyan-500/20 px-8 py-4 flex justify-between items-center">
+        <div class="flex flex-col">
+            <span class="text-2xl font-bold font-space text-white tracking-widest">AQUASENTINEL <span
+                    class="text-cyan-400 font-light">PRIME</span></span>
+            <span class="text-[0.6rem] text-slate-400 tracking-[0.2em] font-space">ORBITAL HYDRO-SPATIAL INTELLIGENCE
+                NETWORK</span>
+        </div>
+        <div class="flex space-x-8 text-sm font-space font-medium">
+            <a href="index.html" class="text-slate-400 hover:text-cyan-400 transition-colors">MAP INTERFACE</a>
+            <a href="analytics.html" class="text-slate-400 hover:text-cyan-400 transition-colors">DETAILED ANALYTICS</a>
+            <a href="upload.html" class="text-cyan-400 border-b border-cyan-400 pb-1">DATA MANAGEMENT</a>
+            <a href="methodology.html" class="text-slate-400 hover:text-cyan-400 transition-colors">METHODOLOGY</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 px-12 max-w-7xl mx-auto">
+
+        <div class="mb-12">
+            <h1 class="text-4xl font-space font-bold mb-2">Upload Geospatial Data</h1>
+            <p class="text-slate-400 font-inter">Upload local datasets to calibrate volume estimation and enhance model
+                accuracy. Supported formats: .geojson, .csv, .tiff</p>
+        </div>
+
+        <!-- Upload Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+
+            <!-- GeoJSON Upload Card -->
+            <div
+                class="bg-[#111827] border border-slate-700/50 rounded-lg p-8 hover:border-cyan-400/50 transition-all group relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-pink-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <h3 class="text-lg font-space font-semibold mb-6 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-pink-500 mr-3"></span>
+                    Reservoir Boundary (GeoJSON)
+                </h3>
+
+                <label
+                    class="block w-full h-48 border-2 border-dashed border-slate-700 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-slate-800/50 hover:border-pink-500/50 transition-all group">
+                    <input type="file" class="hidden" accept=".geojson,.json"
+                        onchange="handleFile(this, 'boundaryStatus')">
+                    <div
+                        class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mb-4 text-pink-500 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(236,72,153,0.3)]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-slate-300 font-inter">Click to upload GeoJSON</span>
+                    <span class="text-xs text-slate-500 mt-1">Max size: 10MB</span>
+                </label>
+
+                <div id="boundaryStatus" class="mt-4 text-xs font-mono text-slate-500 h-4">Waiting for input...</div>
+            </div>
+
+            <!-- Bathymetry Upload Card -->
+            <div
+                class="bg-[#111827] border border-slate-700/50 rounded-lg p-8 hover:border-cyan-400/50 transition-all group relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                </div>
+
+                <h3 class="text-lg font-space font-semibold mb-6 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 mr-3"></span>
+                    Bathymetry Points (CSV)
+                </h3>
+
+                <label
+                    class="block w-full h-48 border-2 border-dashed border-slate-700 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-slate-800/50 hover:border-cyan-400/50 transition-all group">
+                    <input type="file" class="hidden" accept=".csv" onchange="handleFile(this, 'bathyStatus')">
+                    <div
+                        class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mb-4 text-cyan-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-slate-300 font-inter">Click to upload CSV (Lat, Lon, Elev)</span>
+                    <span class="text-xs text-slate-500 mt-1">Columns: lat, lon, elevation</span>
+                </label>
+
+                <div id="bathyStatus" class="mt-4 text-xs font-mono text-slate-500 h-4">Waiting for input...</div>
+            </div>
+
+        </div>
+
+        <!-- Action Bar -->
+        <button onclick="processData()"
+            class="w-full py-4 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 text-black font-space font-bold uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all transform hover:scale-[1.01] flex items-center justify-center">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z">
+                </path>
+            </svg>
+            Process Data & Generate Report
+        </button>
+
+    </main>
+
+    <script>
+        function handleFile(input, statusId) {
+            const status = document.getElementById(statusId);
+            if (input.files.length > 0) {
+                const file = input.files[0];
+                status.innerText = `SELECTED: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                status.classList.remove('text-slate-500');
+                status.classList.add('text-green-400');
+            }
+        }
+
+        function processData() {
+            const btn = document.querySelector('button[onclick="processData()"]');
+            btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>PROCESSING GEOSPATIAL DATA...`;
+
+            setTimeout(() => {
+                // Generate Dummy Report
+                const reportData = [
+                    ["Timestamp", "Event", "Status", "Volume_MCM", "Area_KM2"],
+                    [new Date().toISOString(), "Bathymetry Calibration", "Success", "124.5", "12.2"],
+                    [new Date().toISOString(), "GeoJSON Boundary Check", "Verified", "124.5", "12.2"]
+                ];
+
+                let csvContent = "data:text/csv;charset=utf-8,"
+                    + reportData.map(e => e.join(",")).join("\n");
+
+                const encodedUri = encodeURI(csvContent);
+
+                // Change Button to Download
+                btn.classList.remove('from-cyan-600', 'to-cyan-500');
+                btn.classList.add('from-green-600', 'to-green-500', 'hover:from-green-500', 'hover:to-green-400');
+                btn.innerHTML = `<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>Download Accuracy Report`;
+
+                btn.onclick = () => {
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "aquasentinel_report.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                };
+
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

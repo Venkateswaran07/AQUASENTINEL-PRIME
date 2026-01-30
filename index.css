@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap');
+
+/* AquaSentinel: Kinetic Intelligence Interface */
+/* Phase 3: High-Fidelity Aerospace Aesthetic */
+
+:root {
+    --void-bg: #0b0f19;
+    --hud-bg: rgba(8, 10, 16, 0.95);
+    /* Deeper opacity for cleaner read */
+
+    /* Kinetic Palette */
+    --flux-cyan: #00f0ff;
+    --flux-violet: #7000ff;
+    --flux-acid: #ccff00;
+    --flux-white: #ffffff;
+
+    --aerospace-border: 1px solid rgba(255, 255, 255, 0.1);
+    --active-border: 1px solid var(--flux-cyan);
+    --panel-border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--void-bg);
+    color: var(--flux-white);
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hud-font {
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Fullscreen Map Canvas */
+#map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    /* Warm, high-contrast 'Desert/Dune' look (Reduced Warmth) */
+    filter: sepia(0.1) saturate(1.3) contrast(1.2) brightness(0.9) hue-rotate(-5deg);
+}
+
+/* Scanner Box (Localized) */
+/* This box is positioned via JS */
+.scanner-box {
+    position: absolute;
+    border: 2px solid var(--flux-cyan);
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.1);
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scanner-box.active {
+    opacity: 1;
+    animation: boxPulse 2s infinite;
+}
+
+@keyframes boxPulse {
+    0% {
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        border-color: rgba(0, 240, 255, 0.8);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
+        border-color: rgba(0, 240, 255, 1);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        border-color: rgba(0, 240, 255, 0.8);
+    }
+}
+
+/* Internal Scan Sweep */
+.scanner-sweep {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--flux-cyan);
+    box-shadow: 0 0 15px var(--flux-cyan);
+    animation: sweepDown 1.5s linear infinite;
+}
+
+@keyframes sweepDown {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+/* Cinematic HUD Overlay */
+.hud-layer {
+    position: absolute;
+    z-index: 50;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* Header - "Mission Control" Top Left */
+.hud-header {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 1rem;
+    border-left: 4px solid var(--flux-cyan);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--flux-white);
+    letter-spacing: 0.1em;
+}
+
+.brand-subtitle {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+    letter-spacing: 0.2em;
+}
+
+/* Analysis Dock - Bottom Right */
+.hud-dock {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    width: 400px;
+    background: var(--hud-bg);
+    border: var(--panel-border);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+    padding: 1.5rem;
+}
+
+/* Metrics - "Flight Data" Style */
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    font-size: 0.6rem;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.metric-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--flux-white);
+}
+
+/* Panel Headers */
+.panel-header {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--flux-cyan);
+    letter-spacing: 0.15em;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Interactive Controls - "Switchgear" */
+.layer-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.layer-switch:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.layer-active {
+    background: rgba(0, 240, 255, 0.05);
+    border-color: var(--flux-cyan);
+    box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+/* Buttons - "Tactical" */
+.btn-action {
+    background: var(--flux-cyan);
+    color: #000;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1rem;
+    width: 100%;
+    border: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+}
+
+.btn-action:hover {
+    background: white;
+    box-shadow: 0 0 15px var(--flux-cyan);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #94a3b8;
+    margin-top: 0.5rem;
+}
+
+.btn-secondary:hover {
+    color: white;
+    border-color: white;
+}
+
+/* Status Text */
+.status-bar {
+    font-family: 'Inter', monospace;
+    font-size: 0.7rem;
+    color: var(--flux-acid);
+    margin-top: 0.5rem;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* Analytics Panel (New) */
+#analyticsPanel {
+    position: absolute;
+    bottom: 2rem;
+    right: 420px;
+    /* Left of Dock */
+    width: 400px;
+    height: 300px;
+    background: var(--hud-bg);
+    border: var(--panel-border);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+    padding: 1rem;
+    transform: translateX(20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#analyticsPanel.open {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: #0f131a;
+    border: 1px solid var(--flux-cyan);
+    padding: 2rem;
+    width: 600px;
+    max-width: 90%;
+    color: #ccc;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+}
+
+/* Vignette Overlay (Dark Shadow Edges) */
+.vignette-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 20;
+    /* Above map, below controls */
+    background: radial-gradient(circle at center, transparent 25%, rgba(11, 15, 25, 0.6) 85%, rgba(11, 15, 25, 0.95) 100%);
+}
+
+/* Text Glow Effect */
+.text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.4);
+}

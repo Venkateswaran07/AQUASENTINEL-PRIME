@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSentinel | Methodology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .step-line {
+            position: absolute;
+            left: 24px;
+            top: 60px;
+            bottom: -40px;
+            width: 2px;
+            background: rgba(0, 240, 255, 0.2);
+            z-index: 0;
+        }
+
+        .last-step .step-line {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0b0f19] text-white overflow-y-auto">
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f19]/90 backdrop-blur border-b border-cyan-500/20 px-8 py-4 flex justify-between items-center">
+        <div class="flex flex-col">
+            <span class="text-2xl font-bold font-space text-white tracking-widest">AQUASENTINEL <span
+                    class="text-cyan-400 font-light">PRIME</span></span>
+            <span class="text-[0.6rem] text-slate-400 tracking-[0.2em] font-space">ORBITAL HYDRO-SPATIAL INTELLIGENCE
+                NETWORK</span>
+        </div>
+        <div class="flex space-x-8 text-sm font-space font-medium">
+            <a href="index.html" class="text-slate-400 hover:text-cyan-400 transition-colors">MAP INTERFACE</a>
+            <a href="analytics.html" class="text-slate-400 hover:text-cyan-400 transition-colors">DETAILED ANALYTICS</a>
+            <a href="upload.html" class="text-slate-400 hover:text-cyan-400 transition-colors">DATA MANAGEMENT</a>
+            <a href="methodology.html" class="text-cyan-400 border-b border-cyan-400 pb-1">METHODOLOGY</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 px-12 max-w-4xl mx-auto pb-20">
+
+        <div class="mb-12">
+            <h1 class="text-4xl font-space font-bold mb-2">Processing Pipeline</h1>
+            <p class="text-slate-400 font-inter">Technical overview of the hydro-spatial analysis workflow.</p>
+        </div>
+
+        <!-- Vertical Pipeline -->
+        <div class="space-y-8 relative">
+
+            <!-- Step 1 -->
+            <div class="relative pl-20 group">
+                <div class="step-line group-hover:bg-cyan-500/50 transition-colors"></div>
+                <div
+                    class="absolute left-0 top-0 w-12 h-12 bg-[#111827] border border-slate-700 rounded-full flex items-center justify-center z-10 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all">
+                    <span class="text-cyan-400 font-space font-bold text-lg">01</span>
+                </div>
+                <div
+                    class="bg-[#111827] border border-slate-700/50 p-6 rounded-lg hover:border-cyan-400/50 transition-all">
+                    <h3 class="text-xl font-space font-bold text-white mb-2">Sentinel-2 Input Acquisition</h3>
+                    <p class="text-slate-400 text-sm font-inter leading-relaxed">
+                        The system initiates a real-time request to the Google Earth Engine API, fetching the latest
+                        cloud-free multispectral tiles (Granule L2A) corresponding to the targeted coordinates.
+                    </p>
+                    <div class="mt-4 flex gap-2">
+                        <span class="text-[0.6rem] border border-slate-700 px-2 py-1 rounded text-slate-500">BANDS: B2,
+                            B3, B4, B8</span>
+                        <span class="text-[0.6rem] border border-slate-700 px-2 py-1 rounded text-slate-500">RES:
+                            10m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative pl-20 group">
+                <div class="step-line group-hover:bg-cyan-500/50 transition-colors"></div>
+                <div
+                    class="absolute left-0 top-0 w-12 h-12 bg-[#111827] border border-slate-700 rounded-full flex items-center justify-center z-10 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all">
+                    <span class="text-cyan-400 font-space font-bold text-lg">02</span>
+                </div>
+                <div
+                    class="bg-[#111827] border border-slate-700/50 p-6 rounded-lg hover:border-cyan-400/50 transition-all">
+                    <h3 class="text-xl font-space font-bold text-white mb-2">NDWI Spectral Indexing</h3>
+                    <p class="text-slate-400 text-sm font-inter leading-relaxed">
+                        Normalized Difference Water Index computation is performed pixel-wise to delineate water bodies
+                        from land.
+                        <code>(Green - NIR) / (Green + NIR)</code>. Dynamic Otsu thresholding applies a binary mask for
+                        extraction.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative pl-20 group">
+                <div class="step-line group-hover:bg-cyan-500/50 transition-colors"></div>
+                <div
+                    class="absolute left-0 top-0 w-12 h-12 bg-[#111827] border border-slate-700 rounded-full flex items-center justify-center z-10 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all">
+                    <span class="text-cyan-400 font-space font-bold text-lg">03</span>
+                </div>
+                <div
+                    class="bg-[#111827] border border-slate-700/50 p-6 rounded-lg hover:border-cyan-400/50 transition-all">
+                    <h3 class="text-xl font-space font-bold text-white mb-2">DEM Overlay & Bathymetry</h3>
+                    <p class="text-slate-400 text-sm font-inter leading-relaxed">
+                        The 2D water mask is intersected with SRTM / ALOS PALSAR Digital Elevation Models (DEM) to
+                        determine
+                        basin depth profiles. Bathymetric gradients are estimated based on slope analysis and historical
+                        spreads.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative pl-20 group last-step">
+                <div
+                    class="absolute left-0 top-0 w-12 h-12 bg-[#111827] border border-slate-700 rounded-full flex items-center justify-center z-10 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all">
+                    <span class="text-cyan-400 font-space font-bold text-lg">04</span>
+                </div>
+                <div
+                    class="bg-[#111827] border border-slate-700/50 p-6 rounded-lg hover:border-cyan-400/50 transition-all">
+                    <h3 class="text-xl font-space font-bold text-white mb-2">Volumetric Calculation</h3>
+                    <p class="text-slate-400 text-sm font-inter leading-relaxed">
+                        Final integration aggregates pixel area and depth data to output total <span
+                            class="text-white">Surface Area (km²)</span>
+                        and <span class="text-white">Estimated Storage Volume (MCM)</span>, calibrated against seasonal
+                        baselines.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

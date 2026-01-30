@@ -12,8 +12,12 @@ const API_CONFIG = {
 
 // Automatically select URL based on current hostname
 const getApiUrl = () => {
+    // If served from Flask directly (port 5000), use relative path
+    if (window.location.port === '5000') return '';
+
+    // If served from Live Server or other dev tools, point to Flask backend
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    return isLocal ? '' : API_CONFIG.production;
+    return isLocal ? 'http://127.0.0.1:5000' : API_CONFIG.production;
 };
 
 const API_BASE_URL = getApiUrl();
